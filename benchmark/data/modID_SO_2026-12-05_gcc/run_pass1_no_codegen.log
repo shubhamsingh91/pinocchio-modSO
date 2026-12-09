@@ -1,0 +1,144 @@
+# 2026-12-05T19:19:41-06:00  9e6e60aa1+uncommitted  gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0  Model name: 12th Gen Intel(R) Core(TM) i5-12400
+
+============================================
+Model: double_pendulum  nq=2  nv=2
+============================================
+
+--- Eval phase ---
+  case1.so: MISSING
+  case2a.so: MISSING
+  case2b.so: MISSING
+
+--- Timing (100000 iterations) ---
+FO analytical:                 0.955694 us
+Full SO analytical (tensor):   2.35723 us
+Mod SO analytical:             1.36264 us
+Hand-rolled FoR (2021 port):   2.23909 us
+Case 1  (full SO AD, cg):      SKIPPED (no .so)
+Case 2a (AD full FO, cg):      SKIPPED (no .so)
+Case 2b (AD mod FO, cg):       SKIPPED (no .so)
+
+Speedups vs Mod SO analytical:
+  FO     / Mod SO = 0.701356x
+  Full SO/ Mod SO = 1.7299x
+  HandRl / Mod SO = 1.6432x
+  Case 1 / Mod SO = N/A
+  Case 2a/ Mod SO = N/A
+  Case 2b/ Mod SO = N/A
+Timing saved to ../benchmark/data/modID_SO_2026-12-05/double_pendulum.txt
+
+============================================
+Model: ur3_robot  nq=6  nv=6
+============================================
+
+--- Eval phase ---
+  case1.so: MISSING
+  case2a.so: MISSING
+  case2b.so: MISSING
+
+--- Timing (100000 iterations) ---
+FO analytical:                 3.0379 us
+Full SO analytical (tensor):   9.22539 us
+Mod SO analytical:             4.30606 us
+Hand-rolled FoR (2021 port):   13.0262 us
+Case 1  (full SO AD, cg):      SKIPPED (no .so)
+Case 2a (AD full FO, cg):      SKIPPED (no .so)
+Case 2b (AD mod FO, cg):       SKIPPED (no .so)
+
+Speedups vs Mod SO analytical:
+  FO     / Mod SO = 0.705494x
+  Full SO/ Mod SO = 2.14242x
+  HandRl / Mod SO = 3.02508x
+  Case 1 / Mod SO = N/A
+  Case 2a/ Mod SO = N/A
+  Case 2b/ Mod SO = N/A
+Timing saved to ../benchmark/data/modID_SO_2026-12-05/ur3_robot.txt
+
+============================================
+Model: hyq_f  nq=19  nv=18
+============================================
+
+--- Eval phase ---
+  case1.so: MISSING
+  case2a.so: MISSING
+  case2b.so: MISSING
+
+--- Timing (100000 iterations) ---
+FO analytical:                 7.50539 us
+Full SO analytical (tensor):   44.7034 us
+Mod SO analytical:             11.3202 us
+Hand-rolled FoR (2021 port):   74.6889 us
+Case 1  (full SO AD, cg):      SKIPPED (no .so)
+Case 2a (AD full FO, cg):      SKIPPED (no .so)
+Case 2b (AD mod FO, cg):       SKIPPED (no .so)
+
+Speedups vs Mod SO analytical:
+  FO     / Mod SO = 0.663006x
+  Full SO/ Mod SO = 3.94898x
+  HandRl / Mod SO = 6.59782x
+  Case 1 / Mod SO = N/A
+  Case 2a/ Mod SO = N/A
+  Case 2b/ Mod SO = N/A
+Timing saved to ../benchmark/data/modID_SO_2026-12-05/hyq_f.txt
+
+============================================
+Model: atlas_f  nq=37  nv=36
+============================================
+
+--- Eval phase ---
+  case1.so: MISSING
+  case2a.so: MISSING
+  case2b.so: MISSING
+
+--- Timing (100000 iterations) ---
+FO analytical:                 18.3336 us
+Full SO analytical (tensor):   191.102 us
+Mod SO analytical:             27.5071 us
+Hand-rolled FoR (2021 port):   311.844 us
+Case 1  (full SO AD, cg):      SKIPPED (no .so)
+Case 2a (AD full FO, cg):      SKIPPED (no .so)
+Case 2b (AD mod FO, cg):       SKIPPED (no .so)
+
+Speedups vs Mod SO analytical:
+  FO     / Mod SO = 0.666504x
+  Full SO/ Mod SO = 6.94735x
+  HandRl / Mod SO = 11.3368x
+  Case 1 / Mod SO = N/A
+  Case 2a/ Mod SO = N/A
+  Case 2b/ Mod SO = N/A
+Timing saved to ../benchmark/data/modID_SO_2026-12-05/atlas_f.txt
+Warning: link 'wrist_right_ft_tool_link' material 'FlatBlack' undefined.
+         at line 84 in ./urdf_parser/src/model.cpp
+Warning: link 'wrist_right_ft_tool_link' material 'FlatBlack' undefined.
+         at line 84 in ./urdf_parser/src/model.cpp
+Warning: link 'wrist_left_ft_tool_link' material 'FlatBlack' undefined.
+         at line 84 in ./urdf_parser/src/model.cpp
+Warning: link 'wrist_left_ft_tool_link' material 'FlatBlack' undefined.
+         at line 84 in ./urdf_parser/src/model.cpp
+
+============================================
+Model: talos_full_v2_f  nq=51  nv=50
+============================================
+
+--- Eval phase ---
+  case1.so: MISSING
+  case2a.so: MISSING
+  case2b.so: MISSING
+
+--- Timing (100000 iterations) ---
+FO analytical:                 26.7753 us
+Full SO analytical (tensor):   426.501 us
+Mod SO analytical:             40.8177 us
+Hand-rolled FoR (2021 port):   602.78 us
+Case 1  (full SO AD, cg):      SKIPPED (no .so)
+Case 2a (AD full FO, cg):      SKIPPED (no .so)
+Case 2b (AD mod FO, cg):       SKIPPED (no .so)
+
+Speedups vs Mod SO analytical:
+  FO     / Mod SO = 0.655971x
+  Full SO/ Mod SO = 10.4489x
+  HandRl / Mod SO = 14.7676x
+  Case 1 / Mod SO = N/A
+  Case 2a/ Mod SO = N/A
+  Case 2b/ Mod SO = N/A
+Timing saved to ../benchmark/data/modID_SO_2026-12-05/talos_full_v2_f.txt

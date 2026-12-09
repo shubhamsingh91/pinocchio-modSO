@@ -46,6 +46,15 @@ set(${PROJECT_NAME}_CORE_PUBLIC_HEADERS
     ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/regressor.hpp
     ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/rnea-derivatives.hpp
     ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/rnea-second-order-derivatives.hpp
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/mod-rnea-second-order-derivatives.hpp
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/mod-rnea-second-order-derivatives-handrolled.hpp
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/mod-rnea-derivatives.hpp
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/mod-aba-derivatives.hpp
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/modrnea.hpp
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/modaba.hpp
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/rnea-derivatives-faster.hpp
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/aba-derivatives-faster.hpp
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/spatial/spatial-coriolis.hpp
     ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/rnea.hpp
     ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/solvers/admm-solver.hpp
     ${PROJECT_SOURCE_DIR}/include/pinocchio/algorithm/solvers/anderson-acceleration.hpp
@@ -210,6 +219,14 @@ set(${PROJECT_NAME}_CORE_PRIVATE_HEADERS
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/spatial/motion-tpl.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/serialization/constraints-data.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/algorithm/rnea-second-order-derivatives.hxx
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/src/algorithm/mod-rnea-second-order-derivatives.hxx
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/src/algorithm/mod-rnea-second-order-derivatives-handrolled.hxx
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/src/algorithm/mod-rnea-derivatives.hxx
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/src/algorithm/mod-aba-derivatives.hxx
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/src/algorithm/modrnea.hxx
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/src/algorithm/modaba.hxx
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/src/algorithm/rnea-derivatives-faster.hxx
+    ${PROJECT_SOURCE_DIR}/include/pinocchio/src/algorithm/aba-derivatives-faster.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/math/matrix-block.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/math/eigen-helpers.hxx
     ${PROJECT_SOURCE_DIR}/include/pinocchio/src/math/matrix-product.hxx

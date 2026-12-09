@@ -1,0 +1,65 @@
+# codegen start 2026-12-05T20:00:10-06:00
+
+============================================
+Model: double_pendulum  nq=2  nv=2
+============================================
+
+--- Codegen phase ---
+Case 1: trace modrnea... done
+Case 2a: trace RNEA FO + contract... done
+Case 2b: trace modRNEA FO... done
+Generating C code... done
+Compiling .so (sequential)... ok
+
+============================================
+Model: ur3_robot  nq=6  nv=6
+============================================
+
+--- Codegen phase ---
+Case 1: trace modrnea... done
+Case 2a: trace RNEA FO + contract... done
+Case 2b: trace modRNEA FO... done
+Generating C code... done
+Compiling .so (sequential)... ok
+
+============================================
+Model: hyq_f  nq=19  nv=18
+============================================
+
+--- Codegen phase ---
+Case 1: trace modrnea... done
+Case 2a: trace RNEA FO + contract... done
+Case 2b: trace modRNEA FO... done
+Generating C code... done
+Compiling .so (sequential)... ok
+
+============================================
+Model: atlas_f  nq=37  nv=36
+============================================
+
+--- Codegen phase ---
+Case 1: trace modrnea... done
+Case 2a: trace RNEA FO + contract... done
+Case 2b: trace modRNEA FO... done
+Generating C code... done
+Compiling .so (sequential)... ok
+Warning: link 'wrist_right_ft_tool_link' material 'FlatBlack' undefined.
+         at line 84 in ./urdf_parser/src/model.cpp
+Warning: link 'wrist_right_ft_tool_link' material 'FlatBlack' undefined.
+         at line 84 in ./urdf_parser/src/model.cpp
+Warning: link 'wrist_left_ft_tool_link' material 'FlatBlack' undefined.
+         at line 84 in ./urdf_parser/src/model.cpp
+Warning: link 'wrist_left_ft_tool_link' material 'FlatBlack' undefined.
+         at line 84 in ./urdf_parser/src/model.cpp
+
+============================================
+Model: talos_full_v2_f  nq=51  nv=50
+============================================
+
+--- Codegen phase ---
+Case 1: trace modrnea... done
+Case 2a: trace RNEA FO + contract... done
+Case 2b: trace modRNEA FO... done
+Generating C code... done
+Compiling .so (sequential)... ok
+# codegen end 2026-12-05T20:27:58-06:00

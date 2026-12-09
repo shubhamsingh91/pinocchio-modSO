@@ -1,0 +1,19 @@
+# 2026-12-06T08:55:58-06:00  modDerivs-handrolled @ 8bb9ac307 (3 modified tracked files besides the models submodule)  Ubuntu clang version 14.0.0-1ubuntu1.1 -O3 -march=native
+# binary: bin/bench_modFD_chain_rule; CPU: 12th Gen Intel(R) Core(TM) i5-12400; no_turbo=1; waited 510s for a quiet machine; load before: 1.32 3.90 4.76
+lambda^T FD SO, step (c): dense n x n products vs the modID_derivatives_simple pass; us per call, mean over 100000 calls, median of 3 interleaved rounds
+Turbo Boost: intel_pstate/no_turbo = 1
+
+model               nv   (c) dense   (c) pass   ratio   pipeline dense   pipeline pass   ratio
+double_pendulum      2        0.13       0.41    0.32             2.14            2.40    0.89
+    rounds ((c) dense; (c) pass; pipeline dense; pipeline pass): 0.13;0.41;2.14;2.40 0.13;0.41;2.14;2.40 0.13;0.41;2.14;2.40
+ur3_robot            6        0.58       1.99    0.29             7.52            9.02    0.83
+    rounds ((c) dense; (c) pass; pipeline dense; pipeline pass): 0.57;1.99;7.52;9.03 0.58;1.99;7.52;9.02 0.58;1.99;7.52;9.02
+hyq_f               18        2.92      10.73    0.27            22.08           30.10    0.73
+    rounds ((c) dense; (c) pass; pipeline dense; pipeline pass): 2.91;10.72;22.08;30.09 2.92;10.73;22.07;30.10 2.92;10.74;22.08;30.10
+atlas_f             36       13.50      47.28    0.29            65.29          102.36    0.64
+    rounds ((c) dense; (c) pass; pipeline dense; pipeline pass): 13.49;47.33;65.29;102.36 13.50;47.28;65.29;102.36 13.51;47.28;65.30;102.35
+talos_full_v2_f     50       36.95      93.94    0.39           122.54          195.62    0.63
+    rounds ((c) dense; (c) pass; pipeline dense; pipeline pass): 36.96;93.96;122.59;195.69 36.95;93.93;122.54;195.62 36.94;93.94;122.51;195.57
+(sink -52405.80)
+# exit code: 0
+# load after: 1.00 2.34 3.92  finished 2026-12-06T08:59:50-06:00; precision-check jobs running at the end: 0

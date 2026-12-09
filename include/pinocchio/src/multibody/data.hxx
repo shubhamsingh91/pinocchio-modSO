@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include "pinocchio/spatial/spatial-coriolis.hpp" // modRNEA-SO port
+
 // IWYU pragma: private, include "pinocchio/multibody.hpp"
 
 #ifdef PINOCCHIO_LSP
@@ -41,6 +43,9 @@ namespace pinocchio
     typedef MotionTpl<Scalar, Options> Motion;
     typedef ForceTpl<Scalar, Options> Force;
     typedef InertiaTpl<Scalar, Options> Inertia;
+    typedef CoriolisTpl<Scalar, Options> Coriolis; // modRNEA-SO port
+    typedef Eigen::Matrix<Scalar, 6, 1, Options> Vector6c;
+    typedef Eigen::Matrix<Scalar, 1, 6, Eigen::RowMajor | Options> Vector6r;
     typedef FrameTpl<Scalar, Options> Frame;
 
     typedef pinocchio::Index Index;
@@ -159,6 +164,13 @@ namespace pinocchio
     /// \brief Vector of spatial momenta expressed at the origin of the world.
     std::vector<Force> oh;
 
+    /// \brief modRNEA-SO port: costate-projected forces and SO temporaries
+    std::vector<Force> oh_lam;
+    std::vector<Force> oz;
+    std::vector<Motion> ow;
+    std::vector<Motion> vJ;
+    std::vector<Motion> wJ;
+
     /// \brief Vector of absolute joint placements (wrt the world).
     std::vector<SE3> oMi;
 
@@ -236,6 +248,10 @@ namespace pinocchio
 
     /// \brief Composite Rigid Body Inertia expressed in the world frame
     std::vector<Inertia> oYcrb;
+
+    /// \brief modRNEA-SO port: composite Coriolis and its derivative
+    std::vector<Coriolis> oBcrb;
+    std::vector<Coriolis> oDc;
 
     /// \brief Time variation of Composite Rigid Body Inertia expressed in the world frame
     std::vector<Matrix6> doYcrb;
@@ -370,6 +386,39 @@ namespace pinocchio
 
     /// \brief Derivative of the Jacobian with respect to the time.
     Matrix6x dJ;
+
+    /// \brief modRNEA-SO port: SO Jacobian temporaries
+    Matrix6x Om;
+    Matrix6x vdJ;
+    Matrix6x Ftmp1;
+    Matrix6x Ftmp2;
+    Matrix6x Ftmp3;
+    Matrix6x Ftmp4;
+    Matrix6x Ftmp5;
+    Matrix6x Ftmp6;
+    Matrix6x Ftmp7;
+    Matrix6x Ftmp8;
+
+    // ---- modRNEA-SO port: remaining Data members ----
+    std::vector<Motion> w;
+    Scalar modtau;
+    VectorXs M_mod;
+    Motion S_dm, psid_dm, psidd_dm, phid_dm;
+    typename Inertia::Matrix6 tmpoBicphiiIn, tmpoBicpsidotIn;
+    Matrix6x Jcols_j, psid_cols_j, psidd_cols_j, dJ_cols_j;
+    Matrix6x Jcols_k, psid_cols_k, psidd_cols_k, dJ_cols_k;
+    Matrix6 tmpmr0, tmpr1In, tmpr2In, tmpr3In, tmpr4In, tmpr5In, tmpr6In, tmpr7In;
+    Force ftmp;
+    Vector6r tmpv1, vecu1, vecu2, vecu11, vecu12;
+    Vector6c vecu3, vecu4, vecu5, vecu6, vecu7, vecu8, vecu9, vecu10, vecu13;
+    VectorXs dtau_dq_mod, dtau_dv_mod;
+    Matrix6x dv_dq, dv_dqd, da_dq, dw_dq;
+    Matrix6x dh_dq, dz_dq, dz_dqd, df_dq;
+    Matrix6x dv_dq_p, dv_dqd_p, da_dq_p, dw_dq_p;
+    MatrixXs d2tau_dqdq_mod, d2tau_dvdv_mod, d2tau_dqdv_mod, d2tau_dadq_mod, d2tau_dvdq_mod;
+    VectorXs ddq_dq_mod, ddq_dv_mod, ddq_dtau_mod;
+
+
 
     /// \brief Second derivative of the Jacobian with respect to the time.
     Matrix6x ddJ;
@@ -574,6 +623,22 @@ namespace pinocchio
     /// configuration.
     Tensor3x d2tau_dadq;
 
+    /// \brief SO Partial derivative of the joint acceleration vector with
+    /// respect to the joint configuration.
+    Tensor3x d2ddq_dqdq;
+
+    /// \brief SO Partial derivative of the joint acceleration vector with
+    /// respect to the joint velocity.
+    Tensor3x d2ddq_dvdv;
+
+    /// \brief SO Cross-Partial derivative of the joint acceleration vector
+    /// with respect to the joint configuration/velocity.
+    Tensor3x d2ddq_dqdv;
+
+    /// \brief SO Cross-Partial derivative of the joint acceleration vector
+    /// with respect to the joint torque/configuration.
+    Tensor3x d2ddq_dtaudq;
+
 #if defined(_MSC_VER)
   #pragma warning(default : 4554) // C4554 enabled after tensor definition
 #endif
@@ -674,6 +739,51 @@ namespace pinocchio
   , of_augmented((std::size_t)model.njoints, Force::Zero())
   , h((std::size_t)model.njoints, Force::Zero())
   , oh((std::size_t)model.njoints, Force::Zero())
+  , oh_lam((std::size_t)model.njoints, Force::Zero())
+  , oz((std::size_t)model.njoints, Force::Zero())
+  , ow((std::size_t)model.njoints, Motion::Zero())
+  , vJ((std::size_t)model.njoints, Motion::Zero())
+  , wJ((std::size_t)model.njoints, Motion::Zero())
+  , oBcrb((std::size_t)model.njoints, Coriolis::Zero())
+  , oDc((std::size_t)model.njoints, Coriolis::Zero())
+  , Om(Matrix6x::Zero(6, model.nv))
+  , vdJ(Matrix6x::Zero(6, model.nv))
+  , Ftmp1(Matrix6x::Zero(6, model.nv))
+  , Ftmp2(Matrix6x::Zero(6, model.nv))
+  , Ftmp3(Matrix6x::Zero(6, model.nv))
+  , Ftmp4(Matrix6x::Zero(6, model.nv))
+  , Ftmp5(Matrix6x::Zero(6, model.nv))
+  , Ftmp6(Matrix6x::Zero(6, model.nv))
+  , Ftmp7(Matrix6x::Zero(6, model.nv))
+  , Ftmp8(Matrix6x::Zero(6, model.nv))
+  , w((std::size_t)model.njoints, Motion::Zero())
+  , modtau((Scalar)-1)
+  , M_mod(VectorXs::Zero(model.nv))
+  , dtau_dq_mod(VectorXs::Zero(model.nv))
+  , dtau_dv_mod(VectorXs::Zero(model.nv))
+  , dv_dq(Matrix6x::Zero(6, model.nv * model.njoints))
+  , dv_dqd(Matrix6x::Zero(6, model.nv * model.njoints))
+  , da_dq(Matrix6x::Zero(6, model.nv * model.njoints))
+  , dw_dq(Matrix6x::Zero(6, model.nv * model.njoints))
+  , dh_dq(Matrix6x::Zero(6, model.nv * model.njoints))
+  , dz_dq(Matrix6x::Zero(6, model.nv * model.njoints))
+  , dz_dqd(Matrix6x::Zero(6, model.nv * model.njoints))
+  , df_dq(Matrix6x::Zero(6, model.nv * model.njoints))
+  , dv_dq_p(Matrix6x::Zero(6, model.nv * model.njoints))
+  , dv_dqd_p(Matrix6x::Zero(6, model.nv * model.njoints))
+  , da_dq_p(Matrix6x::Zero(6, model.nv * model.njoints))
+  , dw_dq_p(Matrix6x::Zero(6, model.nv * model.njoints))
+  , ddq_dq_mod(VectorXs::Zero(model.nv))
+  , ddq_dv_mod(VectorXs::Zero(model.nv))
+  , ddq_dtau_mod(VectorXs::Zero(model.nv))
+  , Jcols_j(Matrix6x::Zero(6, model.nv))
+  , psid_cols_j(Matrix6x::Zero(6, model.nv))
+  , psidd_cols_j(Matrix6x::Zero(6, model.nv))
+  , dJ_cols_j(Matrix6x::Zero(6, model.nv))
+  , Jcols_k(Matrix6x::Zero(6, model.nv))
+  , psid_cols_k(Matrix6x::Zero(6, model.nv))
+  , psidd_cols_k(Matrix6x::Zero(6, model.nv))
+  , dJ_cols_k(Matrix6x::Zero(6, model.nv))
   , oMi((std::size_t)model.njoints, SE3::Identity())
   , liMi((std::size_t)model.njoints, SE3::Identity())
   , tau(VectorXs::Zero(model.nv))
@@ -775,6 +885,10 @@ namespace pinocchio
   , d2tau_dvdv(model.nv, model.nv, model.nv)
   , d2tau_dqdv(model.nv, model.nv, model.nv)
   , d2tau_dadq(model.nv, model.nv, model.nv)
+  , d2ddq_dqdq(model.nv, model.nv, model.nv)
+  , d2ddq_dvdv(model.nv, model.nv, model.nv)
+  , d2ddq_dqdv(model.nv, model.nv, model.nv)
+  , d2ddq_dtaudq(model.nv, model.nv, model.nv)
   , extended_motion_propagator((std::size_t)model.njoints, Matrix6::Zero())
   , extended_motion_propagator2((std::size_t)model.njoints, Matrix6::Zero())
   , spatial_inv_inertia((std::size_t)model.njoints, Matrix6::Zero())
@@ -826,6 +940,10 @@ namespace pinocchio
     d2tau_dvdv.setZero();
     d2tau_dqdv.setZero();
     d2tau_dadq.setZero();
+    d2ddq_dqdq.setZero();
+    d2ddq_dvdv.setZero();
+    d2ddq_dqdv.setZero();
+    d2ddq_dtaudq.setZero();
   }
   PINOCCHIO_COMPILER_DIAGNOSTIC_POP
 
@@ -1059,7 +1177,11 @@ namespace pinocchio
              && Tensor<bool, 0>((data1.d2tau_dqdq == data2.d2tau_dqdq).all())(0)
              && Tensor<bool, 0>((data1.d2tau_dvdv == data2.d2tau_dvdv).all())(0)
              && Tensor<bool, 0>((data1.d2tau_dqdv == data2.d2tau_dqdv).all())(0)
-             && Tensor<bool, 0>((data1.d2tau_dadq == data2.d2tau_dadq).all())(0);
+             && Tensor<bool, 0>((data1.d2tau_dadq == data2.d2tau_dadq).all())(0)
+             && Tensor<bool, 0>((data1.d2ddq_dqdq == data2.d2ddq_dqdq).all())(0)
+             && Tensor<bool, 0>((data1.d2ddq_dvdv == data2.d2ddq_dvdv).all())(0)
+             && Tensor<bool, 0>((data1.d2ddq_dqdv == data2.d2ddq_dqdv).all())(0)
+             && Tensor<bool, 0>((data1.d2ddq_dtaudq == data2.d2ddq_dtaudq).all())(0);
 
     return value;
   }

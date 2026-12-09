@@ -1,0 +1,8 @@
+# 2026-12-06T09:51:28-06:00  modDerivs-handrolled @ 388682e82  Ubuntu clang version 14.0.0-1ubuntu1.1 -O3 -march=native  (bin/check_modID_SO_handrolled_sparse, rebuilt at this commit)
+double_pendulum    nv=2    sparse vs Algorithm 2: 1.1e-16  sparse vs dense-prefix port: 0.0e+00  (max |entry| 7.4e-01)  ok
+ur3_robot          nv=6    sparse vs Algorithm 2: 8.9e-15  sparse vs dense-prefix port: 0.0e+00  (max |entry| 1.3e+01)  ok
+hyq_f              nv=18   sparse vs Algorithm 2: 6.8e-13  sparse vs dense-prefix port: 0.0e+00  (max |entry| 9.5e+02)  ok
+atlas_f            nv=36   sparse vs Algorithm 2: 1.6e-12  sparse vs dense-prefix port: 0.0e+00  (max |entry| 2.0e+03)  ok
+talos_full_v2_f    nv=50   sparse vs Algorithm 2: 5.7e-13  sparse vs dense-prefix port: 0.0e+00  (max |entry| 1.2e+03)  ok
+ALL PASS
+# exit code: 0

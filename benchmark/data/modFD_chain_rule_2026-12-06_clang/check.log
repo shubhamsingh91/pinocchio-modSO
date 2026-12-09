@@ -1,0 +1,7 @@
+# 2026-12-06T08:47:04-06:00  modDerivs-handrolled @ 8bb9ac307  Ubuntu clang version 14.0.0-1ubuntu1.1 -O3 -march=native  (bin/check_modFD_chain_rule_simple)
+double_pendulum    nv=2    simple pass vs dense products: max |diff| 9.1e-13  (max |entry| 1.9e+03)  ok
+ur3_robot          nv=6    simple pass vs dense products: max |diff| 2.1e-12  (max |entry| 2.0e+02)  ok
+hyq_f              nv=18   simple pass vs dense products: max |diff| 1.5e-13  (max |entry| 7.9e+01)  ok
+atlas_f            nv=36   simple pass vs dense products: max |diff| 1.2e-09  (max |entry| 2.4e+03)  ok
+talos_full_v2_f    nv=50   simple pass vs dense products: max |diff| 9.2e-10  (max |entry| 1.6e+04)  ok
+ALL PASS

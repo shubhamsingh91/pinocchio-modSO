@@ -20,3 +20,12 @@ plot.html
 .cache/
 compile_commands.json
 .ruff_cache/
+
+# --- benchmark/modDerivs-p41: build + generated artifacts (never commit) ---
+bin/
+build/
+benchmark/codegen/
+benchmark/*.png
+benchmark/*.pdf
+models/*.urdf
+log/

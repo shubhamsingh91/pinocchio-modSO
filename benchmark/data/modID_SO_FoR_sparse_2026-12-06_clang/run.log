@@ -1,0 +1,18 @@
+# 2026-12-06T08:21:43-06:00  modDerivs-handrolled @ 69788ce2c (0 modified tracked files besides the models submodule)  Ubuntu clang version 14.0.0-1ubuntu1.1 -O3 -march=native
+# binary: bin/bench_modID_SO_FoR_sparse (benchmark/bench_modID_SO_FoR_sparse.cpp at this commit); CPU: 12th Gen Intel(R) Core(TM) i5-12400; no_turbo=1; load before: 2.66 4.92 3.97
+lambda^T ID SO: Algorithm 2 vs FoR port (dense prefix) vs FoR port (branch-sparse); us per call, mean over 100000 random states, median of 3 interleaved rounds
+Turbo Boost: intel_pstate/no_turbo = 1
+
+model               nv   Alg.2   FoR dense   FoR sparse   dense/sparse   sparse/Alg.2
+double_pendulum      2     0.68        1.11         1.12          0.99           1.65
+    rounds (Alg.2; dense; sparse): 0.68;1.11;1.12 0.67;1.11;1.12 0.68;1.11;1.12
+ur3_robot            6     2.21        6.50         6.51          1.00           2.95
+    rounds (Alg.2; dense; sparse): 2.21;6.50;6.54 2.21;6.50;6.50 2.20;6.51;6.51
+hyq_f               18     6.30       38.17        26.69          1.43           4.24
+    rounds (Alg.2; dense; sparse): 6.31;38.21;26.74 6.29;38.17;26.67 6.30;38.17;26.69
+atlas_f             36    16.12      161.02        90.93          1.77           5.64
+    rounds (Alg.2; dense; sparse): 16.19;161.13;90.93 16.12;161.02;90.88 16.11;160.98;91.06
+talos_full_v2_f     50    24.79      319.71       151.95          2.10           6.13
+    rounds (Alg.2; dense; sparse): 24.84;320.44;151.95 24.78;319.69;152.13 24.79;319.71;151.58
+# exit code: 0
+# load after: 5.07 4.21 3.84  finished 2026-12-06T08:26:01-06:00

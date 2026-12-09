@@ -1,0 +1,149 @@
+# 2026-12-05T22:54:52-06:00  190a741de  bench binary: bench_modFD_SO_clang (built 2026-12-05 from fce1a774b+uncommitted = code of 190a741de)  Ubuntu clang version 14.0.0-1ubuntu1.1 -O3 -march=native  CasADi .so: gcc 11.4 -O3 -march=native  Model name: 12th Gen Intel(R) Core(TM) i5-12400  no_turbo=1  machine otherwise idle
+
+============================================
+Model: double_pendulum  nq=2  nv=2
+============================================
+
+--- Eval phase ---
+  case1.so: found
+  case2a.so: found
+  case2b.so: found
+
+--- Timing (100000 iterations) ---
+FO analytical:                 1.33104 us
+Full FD SO analytical (tensor):3.32417 us
+Full FD SO analytical (ABA-SO):3.75553 us   [hand-rolled: 3.32417 us]
+Mod FD SO analytical:          2.19316 us
+FoR 2021 port (same chain rule):2.60713 us
+Case 1  (full SO AD, cg):      3.32822 us
+Case 2a (AD full FO, cg):      3.44333 us
+Case 2b (AD mod FO, cg):       3.35841 us
+
+Speedups vs Mod FD SO analytical:
+  FO      / Mod SO = 0.606905x
+  Full SO / Mod SO = 1.5157x
+  FoR2021 / Mod SO = 1.18875x
+  Case 1  / Mod SO = 1.51754x
+  Case 2a / Mod SO = 1.57003x
+  Case 2b / Mod SO = 1.53131x
+Timing saved to ../benchmark/data/modFD_SO_2026-12-05_clang/double_pendulum.txt
+
+============================================
+Model: ur3_robot  nq=6  nv=6
+============================================
+
+--- Eval phase ---
+  case1.so: found
+  case2a.so: found
+  case2b.so: found
+
+--- Timing (100000 iterations) ---
+FO analytical:                 5.03117 us
+Full FD SO analytical (tensor):19.7661 us
+Full FD SO analytical (ABA-SO):22.5011 us   [hand-rolled: 19.7661 us]
+Mod FD SO analytical:          7.59694 us
+FoR 2021 port (same chain rule):11.9004 us
+Case 1  (full SO AD, cg):      12.9428 us
+Case 2a (AD full FO, cg):      18.0864 us
+Case 2b (AD mod FO, cg):       12.6664 us
+
+Speedups vs Mod FD SO analytical:
+  FO      / Mod SO = 0.662262x
+  Full SO / Mod SO = 2.60185x
+  FoR2021 / Mod SO = 1.56647x
+  Case 1  / Mod SO = 1.70369x
+  Case 2a / Mod SO = 2.38075x
+  Case 2b / Mod SO = 1.66731x
+Timing saved to ../benchmark/data/modFD_SO_2026-12-05_clang/ur3_robot.txt
+
+============================================
+Model: hyq_f  nq=19  nv=18
+============================================
+
+--- Eval phase ---
+  case1.so: found
+  case2a.so: found
+  case2b.so: found
+
+--- Timing (100000 iterations) ---
+FO analytical:                 13.3438 us
+Full FD SO analytical (tensor):223.864 us
+Full FD SO analytical (ABA-SO):210.162 us   [hand-rolled: 223.864 us]
+Mod FD SO analytical:          22.2366 us
+FoR 2021 port (same chain rule):53.9284 us
+Case 1  (full SO AD, cg):      154.126 us
+Case 2a (AD full FO, cg):      267.367 us
+Case 2b (AD mod FO, cg):       92.0116 us
+
+Speedups vs Mod FD SO analytical:
+  FO      / Mod SO = 0.600081x
+  Full SO / Mod SO = 10.0673x
+  FoR2021 / Mod SO = 2.42521x
+  Case 1  / Mod SO = 6.9312x
+  Case 2a / Mod SO = 12.0237x
+  Case 2b / Mod SO = 4.13784x
+Timing saved to ../benchmark/data/modFD_SO_2026-12-05_clang/hyq_f.txt
+
+============================================
+Model: atlas_f  nq=37  nv=36
+============================================
+
+--- Eval phase ---
+  case1.so: MISSING
+  case2a.so: MISSING
+  case2b.so: MISSING
+
+--- Timing (100000 iterations) ---
+FO analytical:                 37.8458 us
+Full FD SO analytical (tensor):1920.55 us
+Full FD SO analytical (ABA-SO):2602 us   [hand-rolled: 1920.55 us]
+Mod FD SO analytical:          65.8718 us
+FoR 2021 port (same chain rule):213.406 us
+Case 1  (full SO AD, cg):      SKIPPED (no .so)
+Case 2a (AD full FO, cg):      SKIPPED (no .so)
+Case 2b (AD mod FO, cg):       SKIPPED (no .so)
+
+Speedups vs Mod FD SO analytical:
+  FO      / Mod SO = 0.574538x
+  Full SO / Mod SO = 29.1558x
+  FoR2021 / Mod SO = 3.23972x
+  Case 1  / Mod SO = N/A
+  Case 2a / Mod SO = N/A
+  Case 2b / Mod SO = N/A
+Timing saved to ../benchmark/data/modFD_SO_2026-12-05_clang/atlas_f.txt
+Warning: link 'wrist_right_ft_tool_link' material 'FlatBlack' undefined.
+         at line 84 in ./urdf_parser/src/model.cpp
+Warning: link 'wrist_right_ft_tool_link' material 'FlatBlack' undefined.
+         at line 84 in ./urdf_parser/src/model.cpp
+Warning: link 'wrist_left_ft_tool_link' material 'FlatBlack' undefined.
+         at line 84 in ./urdf_parser/src/model.cpp
+Warning: link 'wrist_left_ft_tool_link' material 'FlatBlack' undefined.
+         at line 84 in ./urdf_parser/src/model.cpp
+
+============================================
+Model: talos_full_v2_f  nq=51  nv=50
+============================================
+
+--- Eval phase ---
+  case1.so: MISSING
+  case2a.so: MISSING
+  case2b.so: MISSING
+
+--- Timing (100000 iterations) ---
+FO analytical:                 64.6353 us
+Full FD SO analytical (tensor):7474.83 us
+Full FD SO analytical (ABA-SO):7954.5 us   [hand-rolled: 7474.83 us]
+Mod FD SO analytical:          124.615 us
+FoR 2021 port (same chain rule):427.689 us
+Case 1  (full SO AD, cg):      SKIPPED (no .so)
+Case 2a (AD full FO, cg):      SKIPPED (no .so)
+Case 2b (AD mod FO, cg):       SKIPPED (no .so)
+
+Speedups vs Mod FD SO analytical:
+  FO      / Mod SO = 0.518681x
+  Full SO / Mod SO = 59.9835x
+  FoR2021 / Mod SO = 3.43209x
+  Case 1  / Mod SO = N/A
+  Case 2a / Mod SO = N/A
+  Case 2b / Mod SO = N/A
+Timing saved to ../benchmark/data/modFD_SO_2026-12-05_clang/talos_full_v2_f.txt

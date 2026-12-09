@@ -1,0 +1,34 @@
+# codegen start 2026-12-05T20:34:18-06:00
+
+============================================
+Model: double_pendulum  nq=2  nv=2
+============================================
+
+--- Codegen phase ---
+Case 1: trace modaba... done
+Case 2a: trace ABA FO + contract... done
+Case 2b: trace modABA FO... done
+Generating C code... done
+Compiling .so (sequential)... ok
+
+============================================
+Model: ur3_robot  nq=6  nv=6
+============================================
+
+--- Codegen phase ---
+Case 1: trace modaba... done
+Case 2a: trace ABA FO + contract... done
+Case 2b: trace modABA FO... done
+Generating C code... done
+Compiling .so (sequential)... ok
+
+============================================
+Model: hyq_f  nq=19  nv=18
+============================================
+
+--- Codegen phase ---
+Case 1: trace modaba... done
+Case 2a: trace ABA FO + contract... done
+Case 2b: trace modABA FO... done
+Generating C code... done
+Compiling .so (sequential)... ok

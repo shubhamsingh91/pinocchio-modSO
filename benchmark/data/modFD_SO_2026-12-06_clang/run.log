@@ -1,0 +1,173 @@
+# 2026-12-06T09:05:35-06:00  modDerivs-handrolled @ f447530e2 (0 modified tracked files besides the models submodule)  bench binary: bench_modFD_SO_clang  Ubuntu clang version 14.0.0-1ubuntu1.1 -O3 -march=native  CasADi .so: gcc 11.4 -O3 -march=native (bin/codegen)  Model name: 12th Gen Intel(R) Core(TM) i5-12400  no_turbo=1  load before: 1.02 1.45 3.01
+
+============================================
+Model: double_pendulum  nq=2  nv=2
+============================================
+
+--- Eval phase ---
+  case1.so: found
+  case2a.so: found
+  case2b.so: found
+
+--- Timing (100000 iterations) ---
+FO analytical:                 1.29574 us
+Full FD SO analytical (tensor):3.30098 us
+Full FD SO analytical (ABA-SO):3.803 us   [hand-rolled: 3.30098 us]
+Mod FD SO analytical:          2.17317 us
+FoR 2021 port (same chain rule):2.61985 us
+FoR branch-sparse (same chain rule):  2.6206 us
+Mod FD SO, step (c) by the pass:      2.44865 us
+FoR 2021, step (c) by the pass:       2.91613 us
+FoR sparse, step (c) by the pass:     2.88831 us
+Case 1  (full SO AD, cg):      3.31353 us
+Case 2a (AD full FO, cg):      3.46635 us
+Case 2b (AD mod FO, cg):       3.35973 us
+
+Speedups vs Mod FD SO analytical:
+  FO      / Mod SO = 0.596243x
+  Full SO / Mod SO = 1.51897x
+  FoR2021 / Mod SO = 1.20554x
+  FoRsp   / Mod SO = 1.20589x
+  with the pass: FoRsp / Mod = 1.17955x, Mod dense / Mod pass = 0.887497x
+  Case 1  / Mod SO = 1.52474x
+  Case 2a / Mod SO = 1.59506x
+  Case 2b / Mod SO = 1.546x
+Timing saved to ../benchmark/data/modFD_SO_2026-12-06_clang/double_pendulum.txt
+
+============================================
+Model: ur3_robot  nq=6  nv=6
+============================================
+
+--- Eval phase ---
+  case1.so: found
+  case2a.so: found
+  case2b.so: found
+
+--- Timing (100000 iterations) ---
+FO analytical:                 5.00473 us
+Full FD SO analytical (tensor):19.6911 us
+Full FD SO analytical (ABA-SO):22.8607 us   [hand-rolled: 19.6911 us]
+Mod FD SO analytical:          7.62556 us
+FoR 2021 port (same chain rule):11.8081 us
+FoR branch-sparse (same chain rule):  11.9896 us
+Mod FD SO, step (c) by the pass:      9.17118 us
+FoR 2021, step (c) by the pass:       13.4139 us
+FoR sparse, step (c) by the pass:     13.5735 us
+Case 1  (full SO AD, cg):      12.91 us
+Case 2a (AD full FO, cg):      18.1503 us
+Case 2b (AD mod FO, cg):       12.6745 us
+
+Speedups vs Mod FD SO analytical:
+  FO      / Mod SO = 0.65631x
+  Full SO / Mod SO = 2.58225x
+  FoR2021 / Mod SO = 1.54848x
+  FoRsp   / Mod SO = 1.57228x
+  with the pass: FoRsp / Mod = 1.48002x, Mod dense / Mod pass = 0.83147x
+  Case 1  / Mod SO = 1.69299x
+  Case 2a / Mod SO = 2.38019x
+  Case 2b / Mod SO = 1.66211x
+Timing saved to ../benchmark/data/modFD_SO_2026-12-06_clang/ur3_robot.txt
+
+============================================
+Model: hyq_f  nq=19  nv=18
+============================================
+
+--- Eval phase ---
+  case1.so: found
+  case2a.so: found
+  case2b.so: found
+
+--- Timing (100000 iterations) ---
+FO analytical:                 13.3485 us
+Full FD SO analytical (tensor):217.788 us
+Full FD SO analytical (ABA-SO):209.873 us   [hand-rolled: 217.788 us]
+Mod FD SO analytical:          22.0008 us
+FoR 2021 port (same chain rule):53.7763 us
+FoR branch-sparse (same chain rule):  42.3978 us
+Mod FD SO, step (c) by the pass:      29.9609 us
+FoR 2021, step (c) by the pass:       62.0838 us
+FoR sparse, step (c) by the pass:     50.4776 us
+Case 1  (full SO AD, cg):      160.755 us
+Case 2a (AD full FO, cg):      268.764 us
+Case 2b (AD mod FO, cg):       92.9146 us
+
+Speedups vs Mod FD SO analytical:
+  FO      / Mod SO = 0.606731x
+  Full SO / Mod SO = 9.89911x
+  FoR2021 / Mod SO = 2.44429x
+  FoRsp   / Mod SO = 1.92711x
+  with the pass: FoRsp / Mod = 1.68478x, Mod dense / Mod pass = 0.734315x
+  Case 1  / Mod SO = 7.30677x
+  Case 2a / Mod SO = 12.2161x
+  Case 2b / Mod SO = 4.22325x
+Timing saved to ../benchmark/data/modFD_SO_2026-12-06_clang/hyq_f.txt
+
+============================================
+Model: atlas_f  nq=37  nv=36
+============================================
+
+--- Eval phase ---
+  case1.so: MISSING
+  case2a.so: MISSING
+  case2b.so: MISSING
+
+--- Timing (100000 iterations) ---
+FO analytical:                 37.9361 us
+Full FD SO analytical (tensor):1916.21 us
+Full FD SO analytical (ABA-SO):2635.16 us   [hand-rolled: 1916.21 us]
+Mod FD SO analytical:          65.3164 us
+FoR 2021 port (same chain rule):213.546 us
+FoR branch-sparse (same chain rule):  142.054 us
+Mod FD SO, step (c) by the pass:      104.82 us
+FoR 2021, step (c) by the pass:       259.864 us
+FoR sparse, step (c) by the pass:     185.175 us
+Case 1  (full SO AD, cg):      SKIPPED (no .so)
+Case 2a (AD full FO, cg):      SKIPPED (no .so)
+Case 2b (AD mod FO, cg):       SKIPPED (no .so)
+
+Speedups vs Mod FD SO analytical:
+  FO      / Mod SO = 0.580805x
+  Full SO / Mod SO = 29.3373x
+  FoR2021 / Mod SO = 3.2694x
+  FoRsp   / Mod SO = 2.17486x
+  with the pass: FoRsp / Mod = 1.76659x, Mod dense / Mod pass = 0.623127x
+  Case 1  / Mod SO = N/A
+  Case 2a / Mod SO = N/A
+  Case 2b / Mod SO = N/A
+Timing saved to ../benchmark/data/modFD_SO_2026-12-06_clang/atlas_f.txt
+
+============================================
+Model: talos_full_v2_f  nq=51  nv=50
+============================================
+
+--- Eval phase ---
+  case1.so: MISSING
+  case2a.so: MISSING
+  case2b.so: MISSING
+
+--- Timing (100000 iterations) ---
+FO analytical:                 64.7831 us
+Full FD SO analytical (tensor):7383.99 us
+Full FD SO analytical (ABA-SO):7529.17 us   [hand-rolled: 7383.99 us]
+Mod FD SO analytical:          123.572 us
+FoR 2021 port (same chain rule):426.168 us
+FoR branch-sparse (same chain rule):  254.465 us
+Mod FD SO, step (c) by the pass:      196.424 us
+FoR 2021, step (c) by the pass:       507.902 us
+FoR sparse, step (c) by the pass:     337.592 us
+Case 1  (full SO AD, cg):      SKIPPED (no .so)
+Case 2a (AD full FO, cg):      SKIPPED (no .so)
+Case 2b (AD mod FO, cg):       SKIPPED (no .so)
+
+Speedups vs Mod FD SO analytical:
+  FO      / Mod SO = 0.524253x
+  Full SO / Mod SO = 59.7544x
+  FoR2021 / Mod SO = 3.44873x
+  FoRsp   / Mod SO = 2.05924x
+  with the pass: FoRsp / Mod = 1.71869x, Mod dense / Mod pass = 0.62911x
+  Case 1  / Mod SO = N/A
+  Case 2a / Mod SO = N/A
+  Case 2b / Mod SO = N/A
+Timing saved to ../benchmark/data/modFD_SO_2026-12-06_clang/talos_full_v2_f.txt
+# exit code: 0
+# load after: 1.11 1.34 1.50  finished 2026-12-06T09:45:17-06:00
